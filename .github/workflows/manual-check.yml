@@ -1,0 +1,14 @@
+name: manual-check
+on:
+  push:
+    branches: [checker-test]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          for slug in repeat-options short-clusters negatable-flags value-types value-choices env-defaults prefix-match near-miss; do echo "== $slug"; python3 check.py "$slug"; done
